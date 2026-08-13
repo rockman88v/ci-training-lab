@@ -673,7 +673,43 @@ trivy fs --severity CRITICAL,HIGH .
 # Sẽ thấy: CVE-2019-10744 trong lodash@4.17.4 — Prototype Pollution — CRITICAL
 ```
 
-Nếu chưa có Trivy, push lên GitHub để thấy CI fail.
+Nếu chưa có Trivy, push lên GitHub để thấy CI fail với CVE kiểu:
+```
+  ┌────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────────────────┬────────────────────────────────────────────────────────────┐
+  │            Library             │ Vulnerability  │ Severity │ Status │ Installed Version │        Fixed Version        │                           Title                            │
+  ├────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ brace-expansion (package.json) │ CVE-2026-13149 │ HIGH     │ fixed  │ 2.0.2             │ 5.0.7, 1.1.16, 2.1.2        │ brace-expansion: Brace-expansion: Denial of Service due to │
+  │                                │                │          │        │                   │                             │ exponential-time complexity                                │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-13149                 │
+  │                                ├────────────────┤          │        │                   ├─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │                                │ CVE-2026-14257 │          │        │                   │ 5.0.8, 3.0.3, 2.1.3, 1.1.17 │ brace-expansion: Brace-expansion: Denial of Service via    │
+  │                                │                │          │        │                   │                             │ memory exhaustion in expand() function                     │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-14257                 │
+  │                                ├────────────────┤          │        │                   ├─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │                                │ CVE-2026-69152 │          │        │                   │ 1.1.18, 2.1.4, 3.0.6, 5.0.9 │ brace-expansion: DoS via unbounded intermediate arrays,    │
+  │                                │                │          │        │                   │                             │ bypassing the CVE-2026-14257 mitigation                    │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-69152                 │
+  ├────────────────────────────────┼────────────────┤          │        ├───────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ ip-address (package.json)      │ CVE-2026-69192 │          │        │ 10.1.0            │ 10.3.1                      │ ip-address: ip-address: Inconsistent IP address parsing    │
+  │                                │                │          │        │                   │                             │ leads to Server-Side Request Forgery (SSRF)...             │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-69192                 │
+  ├────────────────────────────────┼────────────────┤          │        ├───────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ picomatch (package.json)       │ CVE-2026-33671 │          │        │ 4.0.3             │ 4.0.4, 3.0.2, 2.3.2         │ picomatch: Picomatch: Regular Expression Denial of Service │
+  │                                │                │          │        │                   │                             │ via crafted extglob patterns                               │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-33671                 │
+  ├────────────────────────────────┼────────────────┤          │        ├───────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ sigstore (package.json)        │ CVE-2026-48815 │          │        │ 3.1.0             │ 4.1.1                       │ sigstore: Sigstore: Unauthorized certificates accepted due │
+  │                                │                │          │        │                   │                             │ to ignored `certificateOIDs` verification option           │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-48815                 │
+  ├────────────────────────────────┼────────────────┼──────────┤        ├───────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │ tar (package.json)             │ CVE-2026-59873 │ CRITICAL │        │ 7.5.11            │ 7.5.19                      │ tar: node-tar: Denial of Service via crafted gzip bomb     │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-59873                 │
+  │                                ├────────────────┼──────────┤        │                   ├─────────────────────────────┼────────────────────────────────────────────────────────────┤
+  │                                │ CVE-2026-59874 │ HIGH     │        │                   │ 7.5.18                      │ tar: Node-tar: Denial of Service via malformed tar archive │
+  │                                │                │          │        │                   │                             │ header                                                     │
+  │                                │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-59874                 │
+  └────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────────────────┴────────────────────────────────────────────────────────────┘ 
+```
 
 #### Bước 3: Tạo branch sửa lỗi
 
@@ -696,6 +732,30 @@ Mở `package.json`, tìm và sửa:
 - `4.17.4` — phiên bản cũ, có CVE
 - `^4.17.21` — cho phép dùng 4.17.21 trở lên (trong phạm vi 4.x.x)
 
+Mở `Dockerfile`, tìm và sửa:
+```json
+// TRƯỚC:
+FROM node:22.17-alpine AS builder
+RUN npm ci --only=production && npm cache clean --force
+
+FROM node:22.17-alpine AS production
+WORKDIR /app
+
+// SAU:
+FROM node:22.23.2-alpine AS builder
+RUN npm ci --omit=dev && npm cache clean --force
+
+
+FROM node:22.23.2-alpine AS production
+WORKDIR /app
+RUN rm -rf /usr/local/lib/node_modules/npm \
+  && rm -f /usr/local/bin/npm /usr/local/bin/npx
+```
+
+**Giải thích**:
+- Đồng bộ base image sử dụng `node:22.23.2-alpine` để fix lỗi CVE của một số package ở base image (như `tar`)
+
+
 #### Bước 5: Cập nhật package-lock.json
 
 ```bash
@@ -711,7 +771,7 @@ cat package-lock.json | grep '"lodash"' | head -5
 #### Bước 6: Commit và push
 
 ```bash
-git add package.json package-lock.json
+git add package.json package-lock.json Dockerfile
 git commit -m "fix: nâng cấp lodash 4.17.4 → 4.17.21 để fix CVE-2019-10744"
 git push -u origin lesson-07-security-fix
 ```
