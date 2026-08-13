@@ -98,7 +98,7 @@ git tag -l
 # v5-cache
 # v6-docker-build
 # v7-trivy-fail
-# v8-trivy-fix
+# v8-trivy-fix-update
 # v9-gitleaks-fail
 # v10-gitleaks-fix
 # v11-ghcr
@@ -790,17 +790,17 @@ Sau đó:
 
 ```bash
 git checkout main
-git checkout v8-trivy-fix
+git checkout v8-trivy-fix-update
 ```
 
 ---
 
-### Bài 8 — Xem solution bài 7 (`v8-trivy-fix`)
+### Bài 8 — Xem solution bài 7 (`v8-trivy-fix-update`)
 
 **Mục tiêu**: Xem Dockerfile chuẩn production, hiểu multi-stage build và non-root user.
 
 ```bash
-git checkout v8-trivy-fix
+git checkout v8-trivy-fix-update
 
 # Xem Dockerfile đã được cải thiện hoàn toàn
 cat Dockerfile
